@@ -1,367 +1,785 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Etnomatematika pada Rumah Adat Bone</title>
-    <meta name="description" content="Kajian Aspek Matematika, Geometri, dan Filosofi Budaya pada Arsitektur Rumah Adat Balla Lompoa Karaeng Galesong di Takalar, Sulawesi Selatan."/>
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
-    <link rel="stylesheet" href="css/article.css" />
-    <!-- Google Fonts: Inter (body) + Merriweather (headings) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --accent: #0b79f0;
-            --bg-deep-1: #071029;
-            --bg-deep-2: #081a2a;
-            --card-bg: rgba(255,255,255,0.03);
-            --muted: rgba(255,255,255,0.72);
-            --text: #e6eef6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etnomatematika pada Rumah Adat Bone</title>
 
-        /* Page background and subtle texture */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', Arial, sans-serif;
-            color: var(--text);
-            background: linear-gradient(135deg, var(--bg-deep-1) 0%, var(--bg-deep-2) 100%);
-            -webkit-font-smoothing: antialiased;
-        }
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background-image: radial-gradient(rgba(255,255,255,0.012) 1px, transparent 1px);
-            background-size: 12px 12px;
-            mix-blend-mode: overlay;
-            opacity: 0.45;
-            z-index: 0;
-        }
+<style>
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.98);
+    filter: blur(3px);
+  }
 
-        header {
-            padding: 28px 20px 12px;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 6px;
-        }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
 
-        header h1 {
-            margin: 0 0 10px 0;
-            font-family: 'Merriweather', serif;
-            font-size: 34px;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-shadow: 0 6px 20px rgba(2,6,23,0.6);
-        }
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 
-        .summary-intro { max-width: 900px; margin: 0 auto; color: var(--muted); font-style: italic; }
+  to {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.98);
+    filter: blur(3px);
+  }
+}
 
-    .top-divider { height: 3px; background: var(--accent); box-shadow: 0 2px 10px rgba(11,121,240,0.06) inset; margin: 12px 0 18px; }
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
 
-    .shell { max-width: 650px; margin: 0 auto; padding: 8px 18px 40px; position: relative; z-index: 1; }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    .page-actions { margin: 12px 0 18px; text-align: left; }
-    .page-actions a { color: var(--accent); text-decoration: none; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 8px; display:inline-block; }
-    .page-actions a:hover { background: var(--accent); color:#fff; }
+@keyframes softZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 
-    .content { background: var(--card-bg); padding: 22px; border-radius: 10px; box-shadow: 0 8px 30px rgba(2,6,23,0.6); border: 1px solid rgba(255,255,255,0.03); }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 
-        .content h2 { color: var(--accent); font-size: 1.05rem; margin-top: 12px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 3px solid var(--accent); display:block; }
-        .content h3 { color: var(--accent); margin-top: 12px; font-size: 0.98rem; border-left: 4px solid rgba(11,121,240,0.12); padding-left:10px; font-weight:600; }
+.page-transition {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: pageEnter 650ms ease both;
+}
 
-        /* Section spacing and paragraph margins */
-        section { margin-bottom: 18px; }
-        p { text-align: justify; color: var(--text); line-height: 1.6; margin: 0 0 14px 0; }
+.page-transition.is-leaving {
+  animation: pageLeave 450ms ease both;
+}
 
-        figure img { max-width:100%; border-radius:8px; display:block; }
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 450ms ease;
+  z-index: 9999;
+}
 
-        /* responsive narrow column like the screenshot */
-        @media (max-width: 480px) {
-            .shell { max-width: 360px; padding: 0 12px 30px; }
-            header h1 { font-size: 26px; }
-            .content { padding: 16px; }
-            .content h2 { font-size: 0.95rem; }
-        }
-        /* Daftar pustaka: tanpa nomor + rata kanan-kiri dengan hanging indent */
-        .references { list-style: none; padding-left: 0; margin-left: 0; }
-        .references li { text-align: justify; margin: 0 0 0.8rem 0; text-indent: -1.2em; padding-left: 1.2em; }
-        .references li em { font-style: italic; }
-    </style>
-                </head>
-                <body>
-                    <header>
-                        <h1>ΕΤΝΟΜΑΤΕΜΑΤΙΚA PADA RUMAH ADAT BONE</h1>
-                        <p class="summary-intro">
-                            Rumah adat Bone  memperlihatkan penerapan konsep geometri dan prinsip matematika (simetri, proporsi, kesebangunan, keseimbangan, dan bangun ruang) yang terwujud dalam setiap unsur arsitekturnya. Mempelajari keterkaitan antara budaya dan matematika dalam arsitektur Rumah Adat Bone. Di sini kita akan membahas konsep geometri dan filosofi yang terkandung dalam setiap elemen bangunan tradisional Bugis ini.
-                        </p>
-                    </header>
-                    <div class="top-divider" aria-hidden="true"></div>
+.page-overlay.is-active {
+  background: rgba(24, 24, 27, 0.08);
+}
 
-                                    <main class="shell">
-                        <div class="page-actions">
-                            <a class="back-home" href="index.html">← Kembali ke Beranda</a>
-                        </div>
-        
-                        <article class="content">
-            
-                            <section id="pendahuluan">
-                                <h2>1. PENDAHULUAN</h2>
-                                <p>Pendidikan dan budaya adalah dua aspek fundamental yang tak terpisahkan dalam kehidupan. Budaya mencerminkan cara manusia berpikir dan beradaptasi dengan lingkungannya, sementara matematika, seperti yang diungkapkan oleh Freudenthal, adalah sebuah "aktivitas manusia". Ini berarti matematika itu sendiri merupakan bagian tak terpisahkan dari kebudayaan. Tanpa kita sadari, masyarakat telah lama menerapkan berbagai konsep dan ide matematika dasar dalam aktivitas sehari-hari, mulai dari pengukuran hingga perancangan bangunan. Etnomatematika hadir sebagai jembatan yang menghubungkan keduanya, sebuah pendekatan yang membuat matematika terasa lebih dekat dan bermakna karena digali dari lingkungan budaya siswa sendiri.</p>
-                                <p>Salah satu wujud nyata dari perpaduan ini adalah <strong>Rumah Adat Bone (Rumah Soba)</strong>, sebuah warisan kebudayaan Kerajaan Bone yang berlokasi di kawasan Benteng Somba Opu, Sulawesi Selatan. Arsitekturnya yang megah, berbentuk rumah panggung yang terbuat dari berbagai jenis kayu, tidak hanya memiliki nilai historis, tetapi juga menjadi sumber pembelajaran kontekstual yang kaya akan konsep geometri, keteraturan, dan cerminan kebijaksanaan masyarakat Bugis dalam merancang bangunan dengan nilai estetika dan fungsionalitas yang tinggi.</p>
+header {
+  animation: fadeSlideUp 650ms ease both;
+}
 
-                            <p>Eksplorasi etnomatematika pada arsitektur Rumah Soba Bone membuktikan bahwa konsep-konsep matematika—seperti segitiga, trapesium, persegi panjang, dan balok—telah menyatu secara inheren dengan budaya dan kehidupan masyarakat Bugis. Lebih dari sekadar bentuk, setiap elemen arsitektur ini sarat dengan nilai historis, filosofis, dan sosial. Mempelajari Rumah Soba tidak hanya membuka wawasan tentang aplikasi geometri dalam dunia nyata, tetapi juga menanamkan pemahaman akan nilai-nilai luhur seperti keteraturan, keharmonisan, gotong royong, dan penghormatan terhadap tatanan sosial. Dengan menjadikan budaya sebagai sumber belajar, matematika tidak lagi terasa sebagai subjek yang abstrak dan asing, melainkan menjadi bagian dari kearifan lokal yang hidup, relevan, dan mudah dipahami.</p>
-                            <p>​Lebih jauh lagi, pendekatan etnomatematika ini mengubah cara pandang kita terhadap objek budaya itu sendiri. Rumah Soba tidak lagi hanya dilihat sebagai artefak bisu, melainkan sebagai sebuah "buku teks" tiga dimensi yang kaya akan pengetahuan. Presisi dalam setiap sudut siku-siku pada tiang dan lantai menjadi representasi dari nilai keteraturan (attoriolong). Bentuk atap trapesium yang simetris dan seimbang mencerminkan prinsip keharmonisan dalam hubungan sosial. Bahkan, kalkulasi jumlah dan jarak antar tiang penyangga merupakan cerminan dari semangat gotong royong dan pemahaman struktur yang kuat. Dengan demikian, belajar matematika melalui Rumah Soba menjadi sebuah proses "membongkar kode" kearifan leluhur, di mana setiap rumus dan bentuk geometris yang ditemukan membuka lapisan makna budaya yang lebih dalam.</p>
-                            <p>​Pendekatan ini sekaligus menjadi jembatan untuk memahami budaya sebagai ilmu terapan dan pendorong motivasi intrinsik dalam belajar matematika. Para leluhur Bugis mungkin tidak menuliskan rumus Teorema Pythagoras, namun mereka secara brilian menerapkannya untuk memastikan kekokohan dan kestabilan struktur bangunan mereka. Ini adalah bukti nyata bahwa matematika adalah alat fundamental untuk memecahkan masalah nyata, bukan sekadar teori di atas kertas. Bagi siswa, kesadaran ini sangatlah kuat. Belajar matematika tidak lagi terasa seperti mempelajari alat milik orang lain, tetapi seperti menemukan kembali kecerdasan dan ilmu pengetahuan milik nenek moyang sendiri. Hal ini menumbuhkan rasa bangga, relevansi, dan kepemilikan terhadap ilmu matematika, yang pada akhirnya menjadi motivasi terkuat untuk belajar lebih giat dan mendalam.</p>
-                            </section>
+main {
+  animation: fadeSlideUp 850ms ease both;
+  animation-delay: 120ms;
+}
 
-                            <section id="simetri-dan-keseimbangan">
-                                <h2>2. SIMETRI, KESEIMBANGAN, dan FILOSOFI</h2>
-                                <p>Konsep simetri merupakan aspek matematis yang paling menonjol dan berfungsi sebagai landasan struktural dan simbolik. Simetri terlihat dari keseimbangan bentuk dan susunan sisi bangunan.</p>
-                
-                                <h3>2.a. Simetri Struktural</h3>
-                                <ul>
-                                    <li>Simetri Lipat Vertikal: Dari tampak depan, ditarik garis lurus dari puncak atap hingga ke tengah tangga utama, sisi kiri dan kanan rumah terlihat serupa. Simetri ini menjaga kestabilan konstruksi dan mendistribusikan beban secara merata.</li>
-                                    <li>Pola Tiang: Terdapat 22 tiang kayu utama , menunjukkan simetri translasi dan pembagian beban seimbang. Angka 22 melambangkan keseimbangan dan kekuatan.</li>
-                                    <li>Tangga : Ditempatkan tepat di tengah rumah, menegaskan simetri vertikal. Tangga memiliki jumlah anak tangga ganjil (yaitu 9). Jumlahnya harus ganjil, karena angka ganjil dianggap membawa keberkahan. Secara matematis, pola anak tangga merepresentasikan deret aritmetika dan konsep kesebangunan persegi panjang.</li>
-                                </ul>
-                            </section>
+footer {
+  animation: fadeSlideUp 900ms ease both;
+  animation-delay: 180ms;
+}
 
-                <section id="panorama-360">
-                                <h2>3. CONTOH PANORAMA 360 </h2>
-                               <p>Arsitektur Rumah Soba mengandung berbagai konsep matematika, seperti simetri, perbandingan, kesebangunan, bangun datar, bangun ruang, serta pola geometri. Setiap elemen bangunan, mulai dari pondasi hingga atap, memiliki bentuk geometris dengan fungsi praktis dan filosofi yang mendalam, mencerminkan nilai-nilai seperti tata krama, kesederhanaan, dan keharmonisan hidup.</p>
+figure,
+.box,
+.pembahasan,
+#mini-panorama {
+  animation: softZoom 800ms ease both;
+}
 
-                                <h3>Contoh Panorama 360°</h3>
-                            <p>Putar panorama berikut untuk merasakan visualisasi ruang di dalam dan di sekitar Rumah Soba. Gunakan pointer atau sentuhan untuk menelusuri seluruh area.</p>
-                            <div class="mini-panorama">
-                                <div id="mini-panorama"></div>
-                            </div>
-                            </section>
+.pressable {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
 
-                            <section id="Unsur-Unsur Matematika">
-                                <h2>4. UNSUR UNSUR MATEMATIKA DALAM RUMAH ADAT BONE</h2>
-                                <p>Arsitektur Rumah Soba mengandung berbagai konsep matematika, seperti simetri, perbandingan, kesebangunan, bangun datar, bangun ruang, serta pola geometri. Setiap elemen bangunan, mulai dari pondasi hingga atap, memiliki bentuk geometris dengan fungsi praktis dan filosofi yang mendalam, mencerminkan nilai-nilai seperti tata krama, kesederhanaan, dan keharmonisan hidup.</p>
-                             <h3>4.a. Atap Segitiga (Timpa Laja) 🔺</h3>
-                            <p>Bagian atap yang berbentuk pelana memiliki bidang segitiga di antara dinding dan pertemuan atap yang disebut <em>Timpa Laja</em>. Bentuk segitiga ini dirancang secara fungsional untuk mengalirkan air hujan dengan baik dan menjaga suhu di dalam rumah tetap sejuk. Namun, lebih dari itu, <em>Timpa Laja</em> adalah penanda status sosial yang kuat. Jumlah susunan papannya merepresentasikan derajat, kehormatan, dan kedudukan sosial pemilik rumah. Susunan tiga tingkat biasanya menandakan bangsawan menengah, sementara empat tingkat atau lebih diperuntukkan bagi bangsawan tinggi (<em>arung</em>) atau keturunan raja. Ini menunjukkan bagaimana konsep geometri dan bilangan digunakan untuk merefleksikan hierarki sosial yang dijunjung tinggi.</p>
+.pressable:active {
+  transform: scale(0.97);
+}
 
-                            <h3>4.b. Pondasi Trapesium (Pallangga) </h3> <svg width="18" height="16" viewBox="0 0 100 80" style="vertical-align: middle;">
-                    <polygon points="20,0 80,0 100,80 0,80" fill="currentColor"/>
-                </svg>
-                            <p>Sebagai rumah panggung, struktur Rumah Soba ditopang oleh tiang-tiang kayu (<em>Alliri</em>) yang berdiri di atas sebuah pondasi umpak yang disebut <strong>Pallangga</strong>. Pallangga, yang umumnya berbentuk trapesium sama kaki, berfungsi sebagai dudukan utama yang menyalurkan beban rumah ke tanah. Selain fungsi teknis tersebut, Pallangga juga krusial untuk melindungi tiang kayu dari kelembapan tanah dan serangan rayap. Secara filosofis, Pallangga yang menjadi titik kontak antara bangunan dan bumi dimaknai sebagai simbol fondasi kehidupan, keteguhan, serta hubungan dengan para lelurur dan tanah kelahiran.</p>
+body.menu-open {
+  overflow: hidden;
+}
 
-                            <h3>4.c. Jendela Persegi Panjang ⏹️</h3>
-                            <p>Jendela pada Rumah Soba, yang umumnya berbentuk persegi panjang, tidak memiliki penutup dan diletakkan di antara dua tiang. Desain ini melambangkan keterbukaan penghuninya serta berfungsi sebagai ventilasi untuk sirkulasi udara dan masuknya cahaya alami. Seperti <em>Timpa Laja</em>, jumlah jendela juga mengandung makna sosial. Jumlahnya selalu ganjil, misalnya tiga buah untuk rakyat biasa dan bisa mencapai tujuh buah untuk kalangan bangsawan. Hiasan ukiran atau terali kayu pada jendela juga berfungsi sebagai penanda status sosial sekaligus elemen estetika khas Bugis.</p>
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 110px 24px 24px;
+  background: #f7f1e8;
+  border-right: 1px solid rgba(180, 83, 9, 0.25);
+  box-shadow: 20px 0 50px rgba(120, 53, 15, 0.15);
+  transform: translateX(-100%);
+  transition: transform 350ms ease;
+  z-index: 48;
+  overflow-y: auto;
+}
 
-                            <h3>4.d. Tiang dan Balok Penyangga &#9608; (Bangun Ruang Balok)</h3>
-                            <p>Struktur utama Rumah Soba ditopang oleh 58 tiang penyangga yang kokoh, yang secara matematis dapat diidentifikasi sebagai bangun ruang berbentuk <strong>balok</strong>. Tiang-tiang vertikal ini diikat oleh balok-balok horizontal (seperti <em>arateng</em>, <em>bare</em>, dan <em>pattolo</em>) yang menyatukan seluruh struktur, memberikannya kekuatan dan kestabilan tanpa memerlukan pondasi beton. Secara filosofis, balok yang mengikat tiang-tiang ini merupakan representasi dari ikatan sosial yang erat antar anggota keluarga dan masyarakat, yang saling mendukung untuk menciptakan keharmonisan dan kekuatan bersama.</p>
-                 </section>
+.side-menu.open {
+  transform: translateX(0);
+}
 
-                            <section id="konsep-matematika">
-                                <h2>5. KONSEP MATEMATIKA</h2>
-                                <p>Pada arsitektur Rumah Soba terdapat beberapa konsep matematika yang berulang dan dapat dianalisis lebih jauh. Di antaranya:</p>
-                                <ul>
-                                    <li><strong>Simetri:</strong> simetri lipat vertikal dan pengulangan elemen yang menjamin keseimbangan visual dan struktural.</li>
-                                    <li><strong>Perbandingan & Proporsi:</strong> rasio antara panjang, lebar, dan tinggi bagian-bagian (mis. lebar serambi terhadap panjang balairung) yang menjaga estetika dan fungsi.</li>
-                                    <li><strong>Kesebangunan (similarity):</strong> penggunaan bentuk geometris yang serupa pada skala berbeda — misalnya bentuk segitiga atap yang berulang pada tingkat berbeda.</li>
-                                    <li><strong>Deret dan Pola Bilangan:</strong> pola jumlah anak tangga atau jumlah jendela yang kerap menggunakan bilangan ganjil dan pola aritmetika sederhana.</li>
-                                    <li><strong>Pengukuran & Ketepatan:</strong> presisi sudut, kedataran lantai, dan panjang balok yang menunjukkan penerapan pengukuran praktis dan aturan konversi satuan.</li>
-                                    <li><strong>Geometri Terapan:</strong> perhitungan luas (segitiga, trapesium), volume (prisma, balok), dan gaya distribusi beban yang dapat dipelajari melalui model sederhana.</li>
-                                </ul>
-                                <p>Bagian ini menjembatani observasi visual pada bagian sebelumnya dengan perhitungan sederhana pada bagian contoh soal. Konsep-konsep di atas menjadi landasan ketika kita membuat model, menghitung bahan, atau menjelaskan filosofi bentuk bangunan.</p>
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 350ms ease;
+  z-index: 40;
+}
 
-                                <!-- Gabungkan bagian lanjutan (bilangan & operasi) di sini agar materi tersusun dalam satu section 5 -->
-                                <h3>5.a. Bilangan dan Satuan</h3>
-                                <p>Bilangan digunakan untuk menghitung unsur bangunan (mis. jumlah tiang, susunan papan, atau jumlah jendela). Dalam konteks tradisional sering ditemui bilangan bulat (mis. 9 anak tangga) dan bilangan ganjil yang memiliki makna kultural. Selain bilangan bulat, ukuran bahan sering dinyatakan dalam pecahan atau desimal ketika mengonversi satuan (cm, m).</p>
+.menu-backdrop.open {
+  background: rgba(24, 24, 27, 0.25);
+  pointer-events: auto;
+}
 
-                                <h3>5.b. Operasi Dasar (Penjumlahan, Pengurangan, Perkalian, Pembagian)</h3>
-                                <p>Operasi dasar diperlukan saat menghitung bahan dan anggaran:</p>
-                                <ul>
-                                    <li>Penjumlahan: menjumlahkan panjang papan atau total jumlah bahan. Contoh: 3 papan + 4 papan = 7 papan.</li>
-                                    <li>Pengurangan: menghitung sisa bahan setelah pemotongan. Contoh: 10 m - 3 m = 7 m sisa.</li>
-                                    <li>Perkalian: memperkirakan total kebutuhan dari satuan kecil. Contoh: jika satu balok panjangnya 2 m dan dibutuhkan 12 balok, total panjang = 2 × 12 = 24 m.</li>
-                                    <li>Pembagian: membagi bahan menjadi bagian sama panjang atau menentukan berapa banyak potongan yang bisa dibuat. Contoh: 24 m ÷ 2 m = 12 potongan.</li>
-                                </ul>
+.menu-link {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+  transition: 250ms ease;
+}
 
-                                <h3>5.c. Pola dan Deret</h3>
-                                <p>Pola timbul pada susunan elemen seperti anak tangga, jendela, atau hiasan ukir. Contoh pola aritmetika sederhana: jika jendela ditempatkan setiap 2 m, maka posisi mereka mengikuti deret aritmetika (0, 2, 4, 6 ...). Pola ganjil sering dimaknai secara kultural.</p>
+.menu-link:hover {
+  background: #fef3c7;
+  color: #92400e;
+  transform: translateX(4px);
+}
 
-                                <h3>5.d. Geometri Dasar</h3>
-                                <p>Geometri membantu menghitung luas dan volume elemen bangunan. Rumus singkat yang sering dipakai:</p>
-                                <div class="math-formula">
-                                    Luas segitiga: L = 1/2 × alas × tinggi<br>
-                                    Luas trapesium: L = 1/2 × (a + b) × t<br>
-                                    Luas persegi panjang: L = p × l<br>
-                                    Volume balok: V = p × l × t
-                                </div>
+.content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #92400e;
+  border-bottom: 4px solid #b45309;
+  padding-bottom: 10px;
+  margin-top: 45px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
 
-                                <h3>5.e. Contoh Sederhana Aplikasi</h3>
-                                <p>Misalnya, untuk menghitung kebutuhan papan pada sebuah atap segitiga: jika setiap segitiga memiliki luas 12 m² dan ada 6 segitiga serupa, total area = 12 × 6 = 72 m². Contoh lain: menghitung volume pallangga sebagai prisma trapesium seperti pada contoh soal sebelumnya.</p>
+.content h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #b45309;
+  border-left: 6px solid #b45309;
+  padding-left: 14px;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
 
-                                <p>Pengetahuan tentang bilangan, operasi dasar, pola, dan geometri membuat proses observasi terhadap Rumah Adat Bone menjadi lebih terukur dan berguna untuk kegiatan praktis seperti penganggaran, perencanaan material, dan pelestarian struktur.</p>
-                            </section>
+.content h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #78350f;
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
 
-                            <section id="contoh soal dan pembahasaan">
-                                <h2>6. CONTOH SOAL DAN PEMBAHASAN</h2>
-                                <ul>
-                                   <h3>Soal 6.1 : Menghitung Luas Timpa Laja</h3>
-                            <p>Sebuah <em>Timpa Laja</em> pada Rumah Soba memiliki panjang alas 8 meter dan tinggi 3 meter. Berapakah luas papan kayu yang dibutuhkan untuk menutupi seluruh permukaan <em>Timpa Laja</em> tersebut?</p>
-                            <div class="pembahasan">
-                                <strong>Pembahasan:</strong><br>
-                                Diketahui:<br>
-                                - Bentuk: Segitiga<br>
-                                - Alas (a) = 8 m<br>
-                                - Tinggi (t) = 3 m<br><br>
-                                Rumus luas segitiga adalah `L = 1/2 × a × t`.<br>
-                                `L = 1/2 × 8 m × 3 m`<br>
-                                `L = 4 m × 3 m`<br>
-                                `L = 12 m²`<br><br>
-                                <strong>Jadi, luas papan kayu yang dibutuhkan adalah 12 meter persegi.</strong>
-                            </div>
+.content p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  color: #27272a;
+  text-align: justify;
+}
 
-                            <h3>Soal 6.2 : Menghitung Volume Pondasi Pallangga</h3>
-                            <p>Sebuah <em>Pallangga</em> akan dibuat dari campuran semen. Alasnya berbentuk trapesium dengan panjang sisi sejajar 40 cm dan 60 cm, serta tinggi trapesium 30 cm. Jika tebal (tinggi prisma) pallangga yang akan dibuat adalah 20 cm, berapakah volume campuran semen yang dibutuhkan?</p>
-                            <div class="pembahasan">
-                                <strong>Pembahasan:</strong><br>
-                                <strong>Langkah 1: Hitung luas alas trapesium.</strong><br>
-                                Diketahui:<br>
-                                - Sisi sejajar (a) = 40 cm<br>
-                                - Sisi sejajar (b) = 60 cm<br>
-                                - Tinggi trapesium (t) = 30 cm<br><br>
-                                Rumus luas trapesium adalah `L = 1/2 × (a + b) × t`.<br>
-                                `L = 1/2 × (40 cm + 60 cm) × 30 cm`<br>
-                                `L = 1/2 × 100 cm × 30 cm`<br>
-                                `L = 50 cm × 30 cm`<br>
-                                `L = 1500 cm²`<br><br>
-                                <strong>Langkah 2: Hitung volume prisma trapesium.</strong><br>
-                                Diketahui:<br>
-                                - Luas Alas (L) = 1500 cm²<br>
-                                - Tinggi prisma (h) = 20 cm<br><br>
-                                Rumus volume adalah `V = L × h`.<br>
-                                `V = 1500 cm² × 20 cm`<br>
-                                `V = 30000 cm³`<br><br>
-                                <strong>Jadi, volume campuran semen yang dibutuhkan adalah 30.000 sentimeter kubik.</strong>
-                            </div>
-                            <h3>Soal 6.3 : Menghitung Volume Lisplang Rumah Adat Bone</h3>
-                <p>Sebuah lisplang ukiran untuk rumah adat Bone akan dibuat dari kayu. Penampang (alas) lisplang tersebut berbentuk jajar genjang dengan panjang alas 150 cm dan tinggi jajar genjang 20 cm. Jika tebal (tinggi prisma) lisplang yang akan dibuat adalah 10 cm, berapakah volume kayu yang dibutuhkan?</p>
-                <div class="pembahasan">
-                    <strong>Pembahasan:</strong><br>
-                    <strong>Langkah 1: Hitung luas alas jajar genjang.</strong><br>
-                    Diketahui:<br>
-                    - Alas jajar genjang (a) = 150 cm<br>
-                    - Tinggi jajar genjang (t) = 20 cm<br><br>
-                    Rumus luas jajar genjang adalah `L = a × t`.<br>
-                    `L = 150 cm × 20 cm`<br>
-                    `L = 3000 cm²`<br><br>
-                    <strong>Langkah 2: Hitung volume prisma jajar genjang (lisplang).</strong><br>
-                    Diketahui:<br>
-                    - Luas Alas (L) = 3000 cm²<br>
-                    - Tinggi prisma / tebal (h) = 10 cm<br><br>
-                    Rumus volume adalah `V = L × h`.<br>
-                    `V = 3000 cm² × 10 cm`<br>
-                    `V = 30000 cm³`<br><br>
-                    <strong>Jadi, volume kayu yang dibutuhkan untuk lisplang adalah 30.000 sentimeter kubik.</strong>
-                </div>
+.content ul {
+  margin-left: 24px;
+  margin-bottom: 18px;
+  list-style-type: disc;
+}
 
-                <h3>Soal 6.4 : Menghitung Volume Tiang Rumah Adat Bone</h3>
-                <p>Sebuah tiang penyangga (<em>possi</em>) rumah adat Bone akan dibuat dari kayu utuh. Tiang tersebut berbentuk balok dengan ukuran alas 30 cm × 25 cm. Jika tinggi tiang yang akan dibuat adalah 400 cm (4 meter), berapakah volume kayu yang dibutuhkan untuk satu tiang?</p>
-                <div class="pembahasan">
-                    <strong>Pembahasan:</strong><br>
-                    <strong>Langkah 1: Hitung luas alas balok (persegi panjang).</strong><br>
-                    Diketahui:<br>
-                    - Panjang alas (p) = 30 cm<br>
-                    - Lebar alas (l) = 25 cm<br><br>
-                    Rumus luas persegi panjang adalah `L = p × l`.<br>
-                    `L = 30 cm × 25 cm`<br>
-                    `L = 750 cm²`<br><br>
-                    <strong>Langkah 2: Hitung volume balok (tiang).</strong><br>
-                    Diketahui:<br>
-                    - Luas Alas (L) = 750 cm²<br>
-                    - Tinggi balok (h) = 400 cm<br><br>
-                    Rumus volume adalah `V = L × h`.<br>
-                    `V = 750 cm² × 400 cm`<br>
-                    `V = 300000 cm³`<br><br>
-                    <strong>Jadi, volume kayu yang dibutuhkan untuk satu tiang adalah 300.000 sentimeter kubik.</strong>
-                </div>
+.content li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #27272a;
+  text-align: justify;
+  margin-bottom: 8px;
+}
 
-                            <hr>
-                                </ul>
-                            </section>
+.box,
+.math-formula,
+.pembahasan {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-left: 6px solid #b45309;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+  color: #451a03;
+  line-height: 1.8;
+}
 
-                                <section id="KESIMPULAN">
-                                    <h2>7. KESIMPULAN </h2>
-                            <p>Eksplorasi etnomatematika pada arsitektur Rumah Soba Bone membuktikan bahwa konsep-konsep matematika—seperti <strong>segitiga, trapesium, persegi panjang, dan balok</strong>—telah menyatu secara inheren dengan budaya dan kehidupan masyarakat Bugis. Lebih dari sekadar bentuk, setiap elemen arsitektur ini sarat dengan nilai historis, filosofis, dan sosial. Mempelajari Rumah Soba tidak hanya membuka wawasan tentang aplikasi geometri dalam dunia nyata, tetapi juga menanamkan pemahaman akan nilai-nilai luhur seperti keteraturan, keharmonisan, gotong royong, dan penghormatan terhadap tatanan sosial. Dengan menjadikan budaya sebagai sumber belajar, matematika tidak lagi terasa sebagai subjek yang abstrak dan asing, melainkan menjadi bagian dari kearifan lokal yang hidup, relevan, dan mudah dipahami.</p>
-                            </section>
-            
-                  
+.pembahasan strong,
+.box strong {
+  color: #78350f;
+}
 
-                
-                    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-                    <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-    
-                    <script>
-                        // Inisialisasi Pannellum Viewer
-                        document.addEventListener('DOMContentLoaded', function() {
-                            const panoramaElement = document.getElementById('mini-panorama');
-                            if (panoramaElement) {
-                                try {
-                                    pannellum.viewer('mini-panorama', {
-                                        type: 'equirectangular',
-                                        panorama: 'assetes/360_images/image0.jpg', // Ganti dengan path gambar 360° Anda
-                                        autoLoad: true,
-                                        showZoomCtrl: false,
-                                        compass: false,
-                                        hfov: 110,
-                                        pitch: 0,
-                                        yaw: 120
-                                    });
-                                } catch (e) {
-                                    // Tampilkan pesan error jika Pannellum gagal dimuat (misal file tidak ditemukan)
-                                    console.error("Gagal memuat panorama viewer:", e);
-                                    panoramaElement.innerHTML = "<p style='color: var(--color-text-muted); text-align: center; padding-top: 150px;'><em>Panorama viewer tidak dapat dimuat. Pastikan file `assetes/360_images/image0.jpg` tersedia.</em></p>";
-                                }
-                            }
-                        });
-                    </script>
+figure {
+  margin: 25px 0;
+}
 
-                            <section id="daftar-pustaka">
-                                <h2>DAFTAR PUSTAKA</h2>
-                                <ul class="references">
-                                    <li>Yusran, Y. A., Utami, S., Fadhilah, S. M., Sir, M. M., & Prijotomo, J. (2022). Decolonizing tacit knowledge of the Bugis traditional house through ethnomathematics. <em>Local Wisdom</em>, 14(2), 176–189.</li>
-                                    <li>Putri, M. M., Paronda, N., & Aspikal, A. (2025). Pemanfaatan kearifan lokal rumah adat Bugis sebagai media pembelajaran matematika di wilayah Desa Tampo. <em>Idea Pengabdian Masyarakat</em>, 5(1), 138–143.</li>
-                                    <li>Fadhilah, S. M. (2022). Rekonstruksi etnomatematika terhadap rumah adat Bugis tahun 1880–1953. <em>Arsitektur Journal</em>.</li>
-                                    <li>Ahmad, A. (2024). Ethnomathematics exploration in the Mappacci tradition of Bugis culture. <em>Jurnal Himpunan Mahasiswa FKIP</em>.</li>
-                                    <li>Hamzanwadi, L. M. F., Satriawan, R., & Hayati, N. (2025). Ethnomathematics study and educational values in fundamental activities at the Langgar Pusaka of Sapit Village, East Lombok. <em>Jurnal Math Educator Nusantara</em>, 11(1), 87–98.</li>
-                                    <li>Agustian, L., Sastrawati, E., & Indryani. (2024). Exploration of ethnomathematics in the architecture of traditional houses of the Komering Tribe for geometry learning. <em>Jurnal Pendidikan Matematika dan Sains</em>.</li>
-                                    <li>Qoriaturrosyidah, F., Husna, A., Pasaribu, R. S., Pidianti, A., & Alwahab, P. A. (2023). The exploration of ethnomathematics in Malay ‘Limas Potong’ houses. <em>Indonesian Journal of Mathematics Education</em>.</li>
-                                    <li>Paris, M. A., & Wahyuda, S. S. (2023). Eksplorasi etnomatematika pada rumah adat Bubungan Tinggi (Banjar). <em>Jurnal Pendidikan Matematika</em>.</li>
-                                    <li>Nurhasanah, W. F., & Puspitasari, N. (2022). Studi etnomatematika rumah adat Kampung Pulo Desa Cangkuang Kabupaten Garut. <em>Plusminus: Jurnal Pendidikan Matematika</em>, 2(3), 99–122.</li>
-                                    <li>Islamiati, N., & Purnamansyah. (2022). Pembelajaran matematika berbasis etnomatematika: Kajian geometri rumah adat Uma Lengge. <em>Jurnal Pendidikan MIPA</em>.</li>
-                                    <li>Ridha, A. A., & Komalasari. (2022). Kajian etnomatematika pada arsitektur rumah Melayu Pontianak dalam pemahaman geometri. <em>Al-’Adad: Jurnal Tadris Matematika</em>.</li>
-                                    <li>Hasanah, R. U., Afri, L. D., & Maysarah, S. (2023). Exploration of ethnomathematics in Pekanbaru traditional hall building. <em>JTMT: Journal Tadris Matematika</em>.</li>
-                                    <li>Ratau, A., Cholily, Y. M., Rahardjanto, A., Effendi, M. M., & Inganah, S. (2024). Exploring ethnomathematics in traditional houses of Tamarele, Buano Utara Village. <em>Indonesian Journal of Science and Mathematics Education</em>.</li>
-                                    <li>Kasmaja, H. D. S., Suradi, & Rosidah. (2024). Etnomatematika: Konsep geometri pada rumah adat Bola Pa’borongan Suku Kajang. <em>Pedagogy: Jurnal Pendidikan Matematika</em>.</li>
-                                    <li>Sari, E. F. P., Somakim, & Hartono, Y. (2023). Etnomatematika pada kebudayaan rumah adat Ogan Komering Ulu. <em>Journal of Medives: Jurnal Matematika</em>, 7(1), 68–77.</li>
-                                    <li>Kadir, A. (2023). Eksplorasi etnomatematika konsep geometri rumah adat Aceh. <em>Aritmatika: Jurnal Riset Pendidikan Matematika</em>, 5(2), 45–56.</li>
-                                    <li>Putri, V. A., Deswita, R., & Anggraini, R. S. (2021). Systematic literature review: Eksplorasi etnomatematika pada rumah adat. <em>Journal of Smart Education and Learning</em>, 1(2).</li>
-                                    <li>Nurfauziah, & Putra, A. (2021). Systematic literature review: Etnomatematika pada rumah adat. <em>Jurnal Riset Pembelajaran Matematika</em>, 2(1).</li>
-                                    <li>Iskandar, R. S. F., Karjanto, N., Kusumah, Y. S., & Ihsan, I. R. (2022). A systematic literature review on ethnomathematics in geometry.</li>
-                                    <li>Wulandari, I. G. A. P. A., Payadnya, I. P. A. A., Puspadewi, K. R., & Saelee, S. (2024). The significance of ethnomathematics learning: Cross-cultural perspectives between Indonesian and Thailand educators.</li>
-                                </ul>
-                            </section>
-                        </article>
-                    </main>
+figure img {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
 
-  <footer>
-                        <p>
-                            © 2025 · Etnomatematika Rumah Adat Bone · Dibuat dengan Cinta dan Matematika
-                        </p>
-                    </footer>
+figure img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 20px 45px rgba(120, 53, 15, 0.2);
+}
 
-                </body>
-                </html>
+figcaption {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #92400e;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+#mini-panorama {
+  width: 100%;
+  height: 450px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+  background: #111827;
+}
+
+.references {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.references li {
+  text-align: justify;
+  margin: 0 0 0.8rem 0;
+  text-indent: -1.2em;
+  padding-left: 1.2em;
+}
+
+.references li em {
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .content h2 {
+    font-size: 1.55rem;
+  }
+
+  .content h3 {
+    font-size: 1.25rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  .content li {
+    font-size: 1rem;
+  }
+
+  #mini-panorama {
+    height: 320px;
+  }
+
+  .side-menu {
+    width: 260px;
+    padding: 105px 20px 24px;
+  }
+}
+</style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition">
+
+<header class="sticky top-0 z-50 bg-[#f7f1e8]/95 backdrop-blur-md border-b border-amber-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+
+    <div class="flex items-center gap-4">
+      <button 
+        id="menuBtn" 
+        type="button"
+        class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+        aria-label="Buka menu"
+      >
+        <span id="menuIcon" class="text-3xl leading-none">☰</span>
+      </button>
+
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-zinc-900">Rumah Adat Bone</h1>
+        <p class="text-xs tracking-[0.25em] text-amber-700">Benteng Somba Opu</p>
+      </div>
+    </div>
+
+    <img src="assetes/images/logo.png" alt="Logo" class="h-12 w-12 object-contain">
+  </div>
+</header>
+
+<div id="menuBackdrop" class="menu-backdrop"></div>
+
+<aside id="mobileMenu" class="side-menu">
+  <nav class="flex flex-col gap-3 text-sm">
+    <a href="index.html" class="menu-link">Beranda</a>
+    <a href="vtour.html" class="menu-link">Tur Virtual</a>
+    <a href="article.html" class="menu-link">Artikel Matematika</a>
+    <a href="geometri.html" class="menu-link">Projective Geometry</a>
+    <a href="3Dmodel.html" class="menu-link">3D Desain</a>
+    <a href="vidio.html" class="menu-link">Video Drone</a>
+  </nav>
+</aside>
+
+<main class="max-w-5xl mx-auto px-6 py-12 content">
+
+  <section class="text-center mb-14">
+    <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-sm md:text-base font-semibold tracking-[0.25em] text-amber-800 mb-6 text-center">
+      ETNOMATEMATIKA RUMAH ADAT BONE
+    </p>
+
+    <h1 class="text-4xl md:text-6xl font-extrabold text-amber-900 leading-tight mb-6">
+      Etnomatematika pada Rumah Adat Bone
+    </h1>
+
+    <p class="text-lg md:text-xl text-amber-800 max-w-4xl mx-auto leading-relaxed text-center">
+      Mempelajari keterkaitan antara budaya, geometri, simetri, proporsi, dan filosofi arsitektur dalam Rumah Adat Bone atau Rumah Soba.
+    </p>
+  </section>
+
+  <h3>Contoh Panorama 360°</h3>
+  <p>
+    Putar panorama berikut untuk merasakan visualisasi ruang di dalam dan di sekitar Rumah Soba Bone. Gunakan pointer atau sentuhan untuk menelusuri area bangunan secara lebih mendalam.
+  </p>
+  <div id="mini-panorama"></div>
+
+  <h2>1. Pendahuluan</h2>
+
+  <p>
+    Pendidikan dan budaya adalah dua aspek fundamental yang tak terpisahkan dalam kehidupan. Budaya mencerminkan cara manusia berpikir dan beradaptasi dengan lingkungannya, sementara matematika merupakan aktivitas manusia yang hadir dalam berbagai bentuk kehidupan sehari-hari. Tanpa disadari, masyarakat telah lama menerapkan berbagai konsep dan ide matematika dasar dalam aktivitas praktis, mulai dari pengukuran, perancangan bangunan, penentuan pola, hingga pengaturan ruang. Etnomatematika hadir sebagai pendekatan yang menghubungkan matematika dengan budaya, sehingga pembelajaran matematika terasa lebih dekat dan bermakna karena digali dari lingkungan budaya siswa sendiri.
+  </p>
+
+  <p>
+    Salah satu wujud nyata dari perpaduan budaya dan matematika adalah <strong>Rumah Adat Bone atau Rumah Soba</strong>, sebuah warisan kebudayaan Kerajaan Bone yang berlokasi di kawasan Benteng Somba Opu, Sulawesi Selatan. Arsitekturnya yang megah berbentuk rumah panggung dan terbuat dari berbagai jenis kayu. Bangunan ini tidak hanya memiliki nilai historis, tetapi juga menjadi sumber pembelajaran kontekstual yang kaya akan konsep geometri, keteraturan, proporsi, dan kearifan masyarakat Bugis dalam merancang bangunan dengan nilai estetika serta fungsionalitas yang tinggi.
+  </p>
+
+  <p>
+    Eksplorasi etnomatematika pada arsitektur Rumah Soba Bone membuktikan bahwa konsep matematika seperti segitiga, trapesium, persegi panjang, dan balok telah menyatu dengan budaya dan kehidupan masyarakat Bugis. Setiap elemen bangunan tidak hanya menunjukkan bentuk geometris, tetapi juga memuat nilai historis, filosofis, dan sosial. Dengan menjadikan budaya sebagai sumber belajar, matematika tidak lagi dipandang sebagai ilmu yang abstrak, melainkan sebagai bagian dari kearifan lokal yang hidup, relevan, dan mudah dipahami.
+  </p>
+
+  <p>
+    Lebih jauh lagi, pendekatan etnomatematika mengubah cara pandang terhadap objek budaya. Rumah Soba tidak hanya dilihat sebagai artefak budaya, tetapi juga sebagai “buku teks” tiga dimensi yang kaya akan pengetahuan. Presisi pada tiang, lantai, atap, tangga, dan pembagian ruang menunjukkan adanya konsep keteraturan, keseimbangan, perbandingan, dan konstruksi geometris. Dengan demikian, belajar matematika melalui Rumah Soba menjadi proses menemukan kembali kecerdasan lokal yang diwariskan oleh leluhur.
+  </p>
+
+  <h2>2. Simetri, Keseimbangan, dan Filosofi</h2>
+
+  <p>
+    Konsep simetri merupakan aspek matematis yang menonjol pada Rumah Adat Bone. Simetri tampak pada keseimbangan bentuk bangunan, susunan sisi kiri dan kanan, peletakan tiang, serta hubungan antara bagian bawah, tengah, dan atas rumah. Dari tampak depan, garis imajiner dapat ditarik dari puncak atap menuju bagian tengah tangga utama. Garis ini menunjukkan adanya keseimbangan visual antara sisi kiri dan kanan bangunan.
+  </p>
+
+  <h3>2.a Simetri Struktural</h3>
+
+  <ul>
+    <li>
+      <strong>Simetri lipat vertikal:</strong> dari tampak depan, sisi kiri dan kanan rumah terlihat serupa jika ditarik garis lurus dari puncak atap hingga bagian tengah bangunan. Simetri ini membantu menciptakan kesan seimbang dan kokoh.
+    </li>
+    <li>
+      <strong>Pola tiang:</strong> deretan tiang kayu utama menunjukkan keteraturan, pengulangan bentuk, dan pembagian beban yang seimbang. Secara matematis, pola ini dapat dikaitkan dengan simetri translasi dan konsep kesebangunan.
+    </li>
+    <li>
+      <strong>Tangga:</strong> tangga yang ditempatkan pada bagian depan bangunan memperlihatkan pola berulang pada anak tangga. Jumlah anak tangga yang ganjil dapat dikaji melalui pola bilangan, deret aritmetika, serta makna filosofis dalam budaya Bugis.
+    </li>
+  </ul>
+
+  <h2>3. Unsur-Unsur Matematika dalam Rumah Adat Bone</h2>
+
+  <p>
+    Arsitektur Rumah Soba mengandung berbagai konsep matematika, seperti simetri, perbandingan, kesebangunan, bangun datar, bangun ruang, serta pola geometri. Setiap elemen bangunan, mulai dari pondasi hingga atap, memiliki bentuk geometris dengan fungsi praktis dan filosofi yang mendalam. Hal ini mencerminkan nilai tata krama, kesederhanaan, keharmonisan, dan keteraturan hidup masyarakat Bugis Bone.
+  </p>
+
+  <h3>3.a Atap Segitiga atau Timpa Laja</h3>
+
+  <p>
+    Bagian atap Rumah Soba yang berbentuk pelana memiliki bidang segitiga di antara dinding dan pertemuan atap yang disebut <em>Timpa Laja</em>. Bentuk segitiga ini berfungsi untuk mengalirkan air hujan dengan baik serta menjaga suhu di dalam rumah tetap sejuk. Secara matematis, bentuk tersebut dapat dikaji melalui konsep segitiga, tinggi, alas, luas, sudut, serta kesebangunan.
+  </p>
+
+  <p>
+    Selain fungsi struktural, <em>Timpa Laja</em> juga menjadi penanda status sosial. Jumlah susunan papan pada bagian ini merepresentasikan derajat, kehormatan, dan kedudukan sosial pemilik rumah. Dengan demikian, konsep geometri dan bilangan tidak hanya hadir sebagai bentuk fisik, tetapi juga sebagai simbol budaya yang memiliki makna sosial.
+  </p>
+
+  <div class="box">
+    <p><strong>Rumus luas segitiga:</strong></p>
+    <p>$$L = \frac{1}{2} \times a \times t$$</p>
+    <p>Keterangan: \(a\) adalah alas segitiga dan \(t\) adalah tinggi segitiga.</p>
+  </div>
+
+  <h3>3.b Pondasi Trapesium atau Pallangga</h3>
+
+  <p>
+    Sebagai rumah panggung, Rumah Soba ditopang oleh tiang-tiang kayu yang berdiri di atas pondasi umpak yang disebut <strong>Pallangga</strong>. Pallangga umumnya dapat dimodelkan sebagai trapesium sama kaki. Bentuk ini berfungsi sebagai dudukan utama yang menyalurkan beban rumah ke tanah serta melindungi tiang dari kelembapan dan serangan rayap.
+  </p>
+
+  <p>
+    Secara filosofis, Pallangga yang menjadi titik kontak antara bangunan dan bumi dimaknai sebagai simbol fondasi kehidupan, keteguhan, serta hubungan manusia dengan leluhur dan tanah kelahiran. Secara matematis, bentuk trapesium pada Pallangga dapat dikaji melalui konsep sisi sejajar, tinggi, luas, dan volume jika dimodelkan sebagai prisma trapesium.
+  </p>
+
+  <div class="box">
+    <p><strong>Rumus luas trapesium:</strong></p>
+    <p>$$L = \frac{1}{2} \times (a + b) \times t$$</p>
+    <p>Keterangan: \(a\) dan \(b\) adalah sisi sejajar, sedangkan \(t\) adalah tinggi trapesium.</p>
+  </div>
+
+  <h3>3.c Jendela Persegi Panjang</h3>
+
+  <p>
+    Jendela pada Rumah Soba umumnya berbentuk persegi panjang. Bentuk ini berfungsi sebagai ventilasi udara dan jalur masuk cahaya alami. Desain jendela yang memanjang dan teratur menunjukkan adanya keteraturan ukuran serta kesesuaian antara fungsi dan bentuk.
+  </p>
+
+  <p>
+    Dalam konteks matematika, jendela dapat dikaji melalui konsep persegi panjang, panjang, lebar, luas, keliling, simetri, serta perbandingan ukuran. Pada sisi budaya, jumlah jendela yang ganjil juga dapat dikaitkan dengan makna simbolis dan status sosial dalam masyarakat Bugis.
+  </p>
+
+  <div class="box">
+    <p><strong>Rumus persegi panjang:</strong></p>
+    <p>$$L = p \times l$$</p>
+    <p>$$K = 2(p + l)$$</p>
+    <p>Keterangan: \(p\) adalah panjang dan \(l\) adalah lebar.</p>
+  </div>
+
+  <h3>3.d Tiang dan Balok Penyangga</h3>
+
+  <p>
+    Struktur utama Rumah Soba ditopang oleh tiang-tiang penyangga yang kokoh. Secara matematis, tiang dapat dimodelkan sebagai bangun ruang berbentuk <strong>balok</strong>. Tiang vertikal ini dihubungkan dengan balok-balok horizontal yang menyatukan seluruh struktur bangunan.
+  </p>
+
+  <p>
+    Dari sisi fungsi, tiang dan balok memberi kekuatan serta kestabilan pada rumah panggung. Dari sisi budaya, balok yang mengikat tiang-tiang dapat dimaknai sebagai representasi ikatan sosial yang erat antara anggota keluarga dan masyarakat. Hubungan antara elemen struktur ini menunjukkan bahwa kekuatan bangunan lahir dari keterhubungan antarbagian, sebagaimana kekuatan masyarakat lahir dari kebersamaan.
+  </p>
+
+  <div class="box">
+    <p><strong>Rumus volume balok:</strong></p>
+    <p>$$V = p \times l \times t$$</p>
+    <p>Keterangan: \(p\) adalah panjang, \(l\) adalah lebar, dan \(t\) adalah tinggi.</p>
+  </div>
+
+  <h2>4. Konsep Matematika</h2>
+
+  <p>
+    Pada arsitektur Rumah Soba terdapat beberapa konsep matematika yang berulang dan dapat dianalisis lebih jauh. Konsep tersebut meliputi simetri, perbandingan, proporsi, kesebangunan, pola bilangan, pengukuran, serta geometri terapan. Semua konsep ini dapat diamati secara langsung melalui bentuk bangunan, susunan ruang, atap, jendela, tiang, dan elemen hias.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Simetri:</strong> tampak pada keseimbangan sisi kiri dan kanan bangunan serta pengulangan elemen struktur.
+    </li>
+    <li>
+      <strong>Perbandingan dan proporsi:</strong> tampak pada rasio panjang, lebar, dan tinggi bagian bangunan.
+    </li>
+    <li>
+      <strong>Kesebangunan:</strong> tampak pada penggunaan bentuk geometris serupa dalam ukuran yang berbeda.
+    </li>
+    <li>
+      <strong>Pola bilangan:</strong> tampak pada jumlah anak tangga, susunan papan, dan jumlah jendela.
+    </li>
+    <li>
+      <strong>Pengukuran:</strong> tampak pada ketepatan panjang balok, tinggi tiang, dan jarak antarbagian bangunan.
+    </li>
+    <li>
+      <strong>Geometri terapan:</strong> tampak pada perhitungan luas segitiga, luas trapesium, luas persegi panjang, dan volume balok.
+    </li>
+  </ul>
+
+  <h3>4.a Bilangan dan Satuan</h3>
+
+  <p>
+    Bilangan digunakan untuk menghitung unsur bangunan seperti jumlah tiang, susunan papan, anak tangga, dan jendela. Dalam konteks tradisional, bilangan ganjil sering ditemukan karena memiliki makna kultural. Selain bilangan bulat, ukuran bahan juga dapat dinyatakan dalam satuan meter, sentimeter, pecahan, dan desimal.
+  </p>
+
+  <h3>4.b Operasi Dasar</h3>
+
+  <p>
+    Operasi penjumlahan, pengurangan, perkalian, dan pembagian dapat ditemukan dalam proses perencanaan bahan bangunan. Misalnya, penjumlahan digunakan untuk menghitung total bahan, pengurangan digunakan untuk menghitung sisa bahan, perkalian digunakan untuk memperkirakan kebutuhan total, dan pembagian digunakan untuk menentukan ukuran potongan bahan yang sama panjang.
+  </p>
+
+  <h3>4.c Pola dan Deret</h3>
+
+  <p>
+    Pola dan deret tampak pada susunan anak tangga, jendela, ukiran, serta jarak antar tiang. Jika suatu elemen ditempatkan pada jarak yang sama, maka posisi elemen tersebut dapat dimodelkan sebagai pola aritmetika. Hal ini menunjukkan bahwa keteraturan dalam arsitektur tradisional dapat dikaji dengan konsep matematika.
+  </p>
+
+  <h3>4.d Geometri Dasar</h3>
+
+  <div class="math-formula">
+    Luas segitiga: \(L = \frac{1}{2} \times alas \times tinggi\)<br>
+    Luas trapesium: \(L = \frac{1}{2} \times (a + b) \times t\)<br>
+    Luas persegi panjang: \(L = p \times l\)<br>
+    Volume balok: \(V = p \times l \times t\)
+  </div>
+
+  <h2>5. Contoh Soal dan Pembahasan</h2>
+
+  <h3>Soal 5.1 Menghitung Luas Timpa Laja</h3>
+
+  <p>
+    Sebuah <em>Timpa Laja</em> pada Rumah Soba memiliki panjang alas 8 meter dan tinggi 3 meter. Berapakah luas papan kayu yang dibutuhkan untuk menutupi seluruh permukaan <em>Timpa Laja</em> tersebut?
+  </p>
+
+  <div class="pembahasan">
+    <strong>Pembahasan:</strong><br>
+    Diketahui:<br>
+    Bentuk = segitiga<br>
+    Alas \(a = 8\) m<br>
+    Tinggi \(t = 3\) m<br><br>
+
+    Rumus luas segitiga:<br>
+    \(L = \frac{1}{2} \times a \times t\)<br><br>
+
+    \(L = \frac{1}{2} \times 8 \times 3\)<br>
+    \(L = 4 \times 3\)<br>
+    \(L = 12 \, m^2\)<br><br>
+
+    <strong>Jadi, luas papan kayu yang dibutuhkan adalah 12 meter persegi.</strong>
+  </div>
+
+  <h3>Soal 5.2 Menghitung Volume Pondasi Pallangga</h3>
+
+  <p>
+    Sebuah <em>Pallangga</em> akan dibuat dari campuran semen. Alasnya berbentuk trapesium dengan panjang sisi sejajar 40 cm dan 60 cm, serta tinggi trapesium 30 cm. Jika tebal atau tinggi prisma Pallangga yang akan dibuat adalah 20 cm, berapakah volume campuran semen yang dibutuhkan?
+  </p>
+
+  <div class="pembahasan">
+    <strong>Pembahasan:</strong><br>
+    <strong>Langkah 1: Menghitung luas alas trapesium.</strong><br>
+    Diketahui:<br>
+    Sisi sejajar \(a = 40\) cm<br>
+    Sisi sejajar \(b = 60\) cm<br>
+    Tinggi trapesium \(t = 30\) cm<br><br>
+
+    Rumus luas trapesium:<br>
+    \(L = \frac{1}{2} \times (a + b) \times t\)<br><br>
+
+    \(L = \frac{1}{2} \times (40 + 60) \times 30\)<br>
+    \(L = \frac{1}{2} \times 100 \times 30\)<br>
+    \(L = 50 \times 30\)<br>
+    \(L = 1500 \, cm^2\)<br><br>
+
+    <strong>Langkah 2: Menghitung volume prisma trapesium.</strong><br>
+    Tinggi prisma \(h = 20\) cm<br><br>
+
+    \(V = L \times h\)<br>
+    \(V = 1500 \times 20\)<br>
+    \(V = 30000 \, cm^3\)<br><br>
+
+    <strong>Jadi, volume campuran semen yang dibutuhkan adalah 30.000 sentimeter kubik.</strong>
+  </div>
+
+  <h3>Soal 5.3 Menghitung Volume Lisplang Rumah Adat Bone</h3>
+
+  <p>
+    Sebuah lisplang ukiran untuk Rumah Adat Bone akan dibuat dari kayu. Penampang lisplang tersebut berbentuk jajar genjang dengan panjang alas 150 cm dan tinggi 20 cm. Jika tebal lisplang yang akan dibuat adalah 10 cm, berapakah volume kayu yang dibutuhkan?
+  </p>
+
+  <div class="pembahasan">
+    <strong>Pembahasan:</strong><br>
+    <strong>Langkah 1: Menghitung luas alas jajar genjang.</strong><br>
+    Diketahui:<br>
+    Alas jajar genjang \(a = 150\) cm<br>
+    Tinggi jajar genjang \(t = 20\) cm<br><br>
+
+    Rumus luas jajar genjang:<br>
+    \(L = a \times t\)<br><br>
+
+    \(L = 150 \times 20\)<br>
+    \(L = 3000 \, cm^2\)<br><br>
+
+    <strong>Langkah 2: Menghitung volume prisma jajar genjang.</strong><br>
+    Tebal lisplang \(h = 10\) cm<br><br>
+
+    \(V = L \times h\)<br>
+    \(V = 3000 \times 10\)<br>
+    \(V = 30000 \, cm^3\)<br><br>
+
+    <strong>Jadi, volume kayu yang dibutuhkan untuk lisplang adalah 30.000 sentimeter kubik.</strong>
+  </div>
+
+  <h3>Soal 5.4 Menghitung Volume Tiang Rumah Adat Bone</h3>
+
+  <p>
+    Sebuah tiang penyangga rumah adat Bone akan dibuat dari kayu utuh. Tiang tersebut berbentuk balok dengan ukuran alas 30 cm × 25 cm. Jika tinggi tiang yang akan dibuat adalah 400 cm, berapakah volume kayu yang dibutuhkan untuk satu tiang?
+  </p>
+
+  <div class="pembahasan">
+    <strong>Pembahasan:</strong><br>
+    <strong>Langkah 1: Menghitung luas alas balok.</strong><br>
+    Diketahui:<br>
+    Panjang alas \(p = 30\) cm<br>
+    Lebar alas \(l = 25\) cm<br><br>
+
+    Rumus luas persegi panjang:<br>
+    \(L = p \times l\)<br><br>
+
+    \(L = 30 \times 25\)<br>
+    \(L = 750 \, cm^2\)<br><br>
+
+    <strong>Langkah 2: Menghitung volume balok.</strong><br>
+    Tinggi balok \(t = 400\) cm<br><br>
+
+    \(V = L \times t\)<br>
+    \(V = 750 \times 400\)<br>
+    \(V = 300000 \, cm^3\)<br><br>
+
+    <strong>Jadi, volume kayu yang dibutuhkan untuk satu tiang adalah 300.000 sentimeter kubik.</strong>
+  </div>
+
+  <h2>6. Kesimpulan</h2>
+
+  <p>
+    Eksplorasi etnomatematika pada arsitektur Rumah Soba Bone membuktikan bahwa konsep matematika seperti <strong>segitiga, trapesium, persegi panjang, jajar genjang, dan balok</strong> telah menyatu dengan budaya dan kehidupan masyarakat Bugis. Lebih dari sekadar bentuk, setiap elemen arsitektur memuat nilai historis, filosofis, sosial, dan edukatif. Mempelajari Rumah Soba tidak hanya membuka wawasan tentang aplikasi geometri dalam dunia nyata, tetapi juga menanamkan pemahaman akan nilai keteraturan, keharmonisan, gotong royong, serta penghormatan terhadap tatanan sosial.
+  </p>
+
+  <p>
+    Dengan menjadikan budaya sebagai sumber belajar, matematika tidak lagi terasa sebagai pelajaran yang abstrak dan jauh dari kehidupan. Sebaliknya, matematika dapat dipahami sebagai bagian dari kearifan lokal yang hidup dalam bangunan, ruang, bentuk, pola, dan praktik masyarakat tradisional.
+  </p>
+
+  <h2>Daftar Pustaka</h2>
+
+  <ul class="references">
+    <li>Yusran, Y. A., Utami, S., Fadhilah, S. M., Sir, M. M., & Prijotomo, J. (2022). Decolonizing tacit knowledge of the Bugis traditional house through ethnomathematics. <em>Local Wisdom</em>, 14(2), 176–189.</li>
+    <li>Putri, M. M., Paronda, N., & Aspikal, A. (2025). Pemanfaatan kearifan lokal rumah adat Bugis sebagai media pembelajaran matematika di wilayah Desa Tampo. <em>Idea Pengabdian Masyarakat</em>, 5(1), 138–143.</li>
+    <li>Fadhilah, S. M. (2022). Rekonstruksi etnomatematika terhadap rumah adat Bugis tahun 1880–1953. <em>Arsitektur Journal</em>.</li>
+    <li>Ahmad, A. (2024). Ethnomathematics exploration in the Mappacci tradition of Bugis culture. <em>Jurnal Himpunan Mahasiswa FKIP</em>.</li>
+    <li>Agustian, L., Sastrawati, E., & Indryani. (2024). Exploration of ethnomathematics in the architecture of traditional houses of the Komering Tribe for geometry learning. <em>Jurnal Pendidikan Matematika dan Sains</em>.</li>
+    <li>Qoriaturrosyidah, F., Husna, A., Pasaribu, R. S., Pidianti, A., & Alwahab, P. A. (2023). The exploration of ethnomathematics in Malay “Limas Potong” houses. <em>Indonesian Journal of Mathematics Education</em>.</li>
+    <li>Nurhasanah, W. F., & Puspitasari, N. (2022). Studi etnomatematika rumah adat Kampung Pulo Desa Cangkuang Kabupaten Garut. <em>Plusminus: Jurnal Pendidikan Matematika</em>, 2(3), 99–122.</li>
+    <li>Putri, V. A., Deswita, R., & Anggraini, R. S. (2021). Systematic literature review: Eksplorasi etnomatematika pada rumah adat. <em>Journal of Smart Education and Learning</em>, 1(2).</li>
+    <li>Wulandari, I. G. A. P. A., Payadnya, I. P. A. A., Puspadewi, K. R., & Saelee, S. (2024). The significance of ethnomathematics learning: Cross-cultural perspectives between Indonesian and Thailand educators.</li>
+  </ul>
+
+</main>
+
+<footer class="mt-20 bg-zinc-900 text-zinc-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+    <p>© 2025 · Etnomatematika Rumah Adat Bone</p>
+
+    <p>
+      <a 
+        href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" 
+        target="_blank"
+        class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
+      >
+        Benteng Somba Opu
+      </a>
+    </p>
+  </div>
+</footer>
+
+<div id="pageOverlay" class="page-overlay"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const overlay = document.getElementById("pageOverlay");
+
+  const menuBtn = document.getElementById("menuBtn");
+  const menuIcon = document.getElementById("menuIcon");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuBackdrop = document.getElementById("menuBackdrop");
+
+  if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+    menuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      mobileMenu.classList.toggle("open");
+      menuBackdrop.classList.toggle("open");
+      body.classList.toggle("menu-open");
+
+      menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+    });
+
+    menuBackdrop.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      body.classList.remove("menu-open");
+      menuIcon.textContent = "☰";
+    });
+  }
+
+  const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+  links.forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+
+      if (!href || href.startsWith("javascript:")) return;
+
+      e.preventDefault();
+
+      body.classList.add("is-leaving");
+      if (overlay) overlay.classList.add("is-active");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 420);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("is-leaving");
+    body.classList.remove("menu-open");
+    if (overlay) overlay.classList.remove("is-active");
+  });
+
+  const panoramaElement = document.getElementById("mini-panorama");
+
+  if (panoramaElement) {
+    try {
+      pannellum.viewer("mini-panorama", {
+        type: "equirectangular",
+        panorama: "assetes/360_images/image0.jpg",
+        autoLoad: true,
+        showZoomCtrl: false,
+        compass: false,
+        hfov: 110,
+        pitch: 0,
+        yaw: 120
+      });
+    } catch (error) {
+      console.error("Gagal memuat panorama viewer:", error);
+      panoramaElement.innerHTML = `
+        <p style="color:#fef3c7; text-align:center; padding-top:180px;">
+          <em>Panorama viewer tidak dapat dimuat. Pastikan file assetes/360_images/image0.jpg tersedia.</em>
+        </p>
+      `;
+    }
+  }
+});
+</script>
+
+</body>
+</html>
